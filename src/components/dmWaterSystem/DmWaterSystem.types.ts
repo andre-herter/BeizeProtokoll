@@ -1,4 +1,4 @@
-export type DmWaterStreetOption = "strasse_1" | "strasse_2";
+export type DmWaterStreetOption = "Straße 1" | "Straße 2";
 
 export interface DmWaterFormData {
   street: DmWaterStreetOption | "";

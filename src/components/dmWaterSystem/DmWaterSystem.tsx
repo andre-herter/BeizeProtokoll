@@ -58,8 +58,8 @@ export default function DmWaterSystem({
               <option value="" disabled>
                 Bitte wählen
               </option>
-              <option value="strasse_1">Straße 1</option>
-              <option value="strasse_2">Straße 2</option>
+              <option value="Strasse 1">Straße 1</option>
+              <option value="Strasse 2">Straße 2</option>
             </select>
 
             <input
