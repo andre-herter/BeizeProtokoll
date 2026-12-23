@@ -27,16 +27,36 @@ const rows: RowConfig[] = [
 
 const fields: MetricField[] = ["disp_hcl", "disp_fe", "meas_hcl", "meas_fe"];
 
+const INITIAL_DATA: AcidAnalysisData = {
+  bath1: {
+    disp_hcl: "",
+    disp_fe: "",
+    meas_hcl: "",
+    meas_fe: "",
+  },
+  bath3: {
+    disp_hcl: "",
+    disp_fe: "",
+    meas_hcl: "",
+    meas_fe: "",
+  },
+};
+
 const calculateTolerance = (
   displayValue: string,
   sampleValue: string,
   tolerance?: number,
 ): { status: "ok" | "error" | "neutral"; title: string } => {
-  if (tolerance === undefined) return { status: "neutral", title: "" };
+  if (tolerance === undefined) {
+    return { status: "neutral", title: "" };
+  }
 
   const dispVal = parseFloat(displayValue);
   const measVal = parseFloat(sampleValue);
-  if (isNaN(dispVal) || isNaN(measVal)) return { status: "neutral", title: "" };
+
+  if (isNaN(dispVal) || isNaN(measVal)) {
+    return { status: "neutral", title: "" };
+  }
 
   const diff = Math.abs(dispVal - measVal);
 
@@ -45,12 +65,12 @@ const calculateTolerance = (
       status: "ok",
       title: `OK (Abweichung: ${diff.toFixed(2)} | Max: ±${tolerance})`,
     };
-  } else {
-    return {
-      status: "error",
-      title: `Toleranz verletzt! (Abweichung: ${diff.toFixed(2)} | Max: ±${tolerance})`,
-    };
   }
+
+  return {
+    status: "error",
+    title: `Toleranz verletzt! (Abweichung: ${diff.toFixed(2)} | Max: ±${tolerance})`,
+  };
 };
 
 const getStatusClasses = (
@@ -62,11 +82,13 @@ const getStatusClasses = (
       ? "bg-green-100 border-green-500 text-green-900 focus:border-green-600 focus:ring-green-500"
       : "font-semibold text-green-900 bg-green-100 border border-green-400 px-2 py-0.5 rounded block text-center";
   }
+
   if (status === "error") {
     return isInput
       ? "bg-red-100 border-red-500 text-red-900 focus:border-red-600 focus:ring-red-500"
       : "font-semibold text-red-900 bg-red-100 border border-red-400 px-2 py-0.5 rounded block text-center";
   }
+
   return isInput
     ? "bg-white border-slate-300 focus:border-blue-500 focus:ring-blue-500"
     : "text-slate-700 text-center block";
@@ -79,34 +101,56 @@ export default function AcidAnalysis({
   onTimeChange,
   onInputChange,
 }: AcidAnalysisProps) {
-  const defaultData: AcidAnalysisData = {
-    bath1: { disp_hcl: "", disp_fe: "", meas_hcl: "", meas_fe: "" },
-    bath3: { disp_hcl: "", disp_fe: "", meas_hcl: "", meas_fe: "" },
-  };
-
-  const currentData = data || defaultData;
+  const currentData = data ?? INITIAL_DATA;
 
   return (
     <section className="w-full mb-6 bg-white text-slate-800 rounded-xl shadow-md border border-slate-200 p-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="w-full flex items-center justify-between gap-2 bg-yellow-500 text-white p-3 sm:p-4 rounded-xl shadow-sm">
-          <h3 className="text-sm sm:text-lg font-semibold tracking-wide text-white truncate">
-            Säureanalyse
-          </h3>
+      <div className="relative bg-linear-to-r from-[#d69e00] to-[#f5c542] -mx-4 -mt-4 mb-6 px-4 py-4 sm:px-5 rounded-t-xl">
+        <div className="flex flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-white/15 border border-white/20">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-white"
+                aria-hidden="true"
+              >
+                <path d="M9 3h6" />
+                <path d="M10 3v6.5l-4.5 8A2.5 2.5 0 0 0 7.7 21h8.6a2.5 2.5 0 0 0 2.2-3.5L14 9.5V3" />
+                <path d="M8 15h8" />
+              </svg>
+            </div>
+
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
+                Säureanalyse
+              </h3>
+              <p className="text-[11px] text-white/80 mt-0.5">Beizbad</p>
+            </div>
+          </div>
 
           {readOnly ? (
-            <div className="shrink-0 px-3 py-1 bg-white/10 border border-white/20 rounded-md text-white text-xs sm:text-base font-medium">
+            <div className="px-3 py-2 rounded-lg bg-white/15 border border-white/20 text-xs font-semibold text-white">
               {time ? `${time} Uhr` : "-"}
             </div>
           ) : (
-            <input
-              type="time"
-              id="time_beizbad"
-              name="time_beizbad"
-              value={time}
-              onChange={(e) => onTimeChange?.(e.target.value)}
-              className="shrink-0 px-2 sm:px-3 py-1 sm:py-1.5 bg-white border border-slate-300 rounded-md text-slate-900 text-xs sm:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors cursor-pointer"
-            />
+            <div className="shrink-0">
+              <input
+                type="time"
+                id="time_beizbad"
+                name="time_beizbad"
+                value={time}
+                onChange={(e) => onTimeChange?.(e.target.value)}
+                className="w-full sm:w-auto sm:min-w-31.25 h-10 px-2.5 bg-white text-slate-800 border border-white/30 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-white/40"
+              />
+            </div>
           )}
         </div>
       </div>
@@ -121,12 +165,14 @@ export default function AcidAnalysis({
               >
                 Bad
               </th>
+
               <th
                 colSpan={2}
                 className="p-2 text-center font-semibold text-slate-700 border-r border-slate-200"
               >
                 Anzeige
               </th>
+
               <th
                 colSpan={2}
                 className="p-2 text-center font-semibold text-slate-700"
