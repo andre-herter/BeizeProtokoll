@@ -24,32 +24,60 @@ export default function FinalWastewaterInspection({
   data,
   onChange,
 }: ExtendedFinalControlProps) {
-  const currentData: FinalControlFormData = data || INITIAL_FORM_STATE;
+  const currentData: FinalControlFormData = data ?? INITIAL_FORM_STATE;
 
   return (
-    <section className="mx-auto mb-6 w-full max-w-4xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="w-full mb-6 overflow-hidden bg-white text-slate-800 rounded-2xl border border-slate-200 shadow-sm">
       {/* Header */}
-      <div className="w-full mb-4 flex items-center justify-between gap-2 bg-[#d35400] text-white p-2 sm:p-2.5 rounded-lg shadow-sm">
-        <h3 className="text-xs sm:text-sm font-semibold tracking-wide truncate">
-          Endkontrolle &amp; Zähler
-        </h3>
-        {readOnly ? (
-          <div className="shrink-0 px-3 py-1 bg-white/10 border border-white/20 rounded-md text-white text-xs sm:text-sm font-medium">
-            {currentData.time ? `${currentData.time} Uhr` : "-"}
+      <div className="relative bg-linear-to-r from-[#c45a16] to-[#e88736] px-4 py-4 sm:px-5">
+        <div className="flex flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-white/15 border border-white/20">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-white"
+                aria-hidden="true"
+              >
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
+                Endkontrolle &amp; Zähler
+              </h3>
+              <p className="text-[11px] text-white/80 mt-0.5">
+                Abwasser · Abschlussmessung
+              </p>
+            </div>
           </div>
-        ) : (
-          <div className="flex items-center gap-2">
+
+          {readOnly ? (
+            <div className="shrink-0 px-3 py-2 rounded-lg bg-white/15 border border-white/20 text-xs font-semibold text-white">
+              {currentData.time ? `${currentData.time} Uhr` : "-"}
+            </div>
+          ) : (
             <input
               type="time"
               id="time_ek"
+              name="time_ek"
               value={currentData.time}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 onChange?.("time", e.target.value)
               }
-              className="px-2 py-1 bg-slate-50 border border-slate-300 rounded text-slate-900 text-xs focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors cursor-pointer"
+              className="shrink-0 w-auto min-w-0 h-10 px-2.5 bg-white text-slate-800 border border-white/30 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-white/40"
             />
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Container Layout */}
@@ -71,6 +99,7 @@ export default function FinalWastewaterInspection({
                   <span className="text-xs font-normal text-slate-500">pH</span>
                 </div>
               </div>
+
               <div className="flex flex-col gap-1">
                 <span className="text-xs font-medium text-slate-500">
                   Temperatur Anzeige
@@ -143,6 +172,7 @@ export default function FinalWastewaterInspection({
                   <span className="text-xs font-normal text-slate-500">pH</span>
                 </div>
               </div>
+
               <div className="flex flex-col gap-1">
                 <span className="text-xs font-medium text-slate-500">
                   Temperatur Gemessen

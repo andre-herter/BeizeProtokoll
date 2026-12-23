@@ -180,7 +180,6 @@ export default function FlushingSystemTable({
     return val || "-";
   };
 
-  // Hilfsfunktion für die Styling-Klassen im Read-Only-Modus basierend auf dem Status
   const getReadOnlyStatusClasses = (
     status: "ok" | "error" | "neutral",
     isX = false,
@@ -197,26 +196,56 @@ export default function FlushingSystemTable({
   };
 
   return (
-    <section className="w-full mb-6 bg-white text-slate-800 rounded-xl shadow-md border border-slate-200 p-3 sm:p-4">
-      <div className="w-full mb-2 flex items-center justify-between gap-2 bg-slate-700 text-white p-3 sm:p-4 rounded-xl shadow-sm">
-        <h3 className="text-sm sm:text-base font-semibold tracking-wide truncate">
-          Spülteil: Leitwerte, pH - Werte
-        </h3>
+    <section className="w-full mb-6 overflow-hidden bg-white text-slate-800 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="relative bg-linear-to-r from-[#71368c] to-[#9555ae] px-4 py-4 sm:px-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-white/15 border border-white/20">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-white"
+                aria-hidden="true"
+              >
+                <path d="M7.001 15.085A1.5 1.5 0 0 1 9 16.5" />
+                <circle cx="18.5" cy="8.5" r="3.5" />
+                <circle cx="7.5" cy="16.5" r="5.5" />
+                <circle cx="7.5" cy="4.5" r="2.5" />
+              </svg>
+            </div>
 
-        {readOnly ? (
-          <div className="shrink-0 px-3 py-1 bg-white/10 border border-white/20 rounded-md text-white text-xs sm:text-sm font-medium">
-            {currentTime ? `${currentTime} Uhr` : "-"}
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
+                Spülteil: Leitwerte, pH-Werte
+              </h3>
+              <p className="text-[11px] text-white/70 mt-0.5">
+                Spülanlage · Messprotokoll
+              </p>
+            </div>
           </div>
-        ) : (
-          <input
-            type="time"
-            id="time_flushing"
-            name="time_flushing"
-            value={currentTime}
-            onChange={handleTimeChange}
-            className="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors cursor-pointer text-xs sm:text-sm font-medium"
-          />
-        )}
+
+          {readOnly ? (
+            <div className="shrink-0 px-3 py-2 rounded-lg bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold text-white">
+              {currentTime ? `${currentTime} Uhr` : "-"}
+            </div>
+          ) : (
+            <input
+              type="time"
+              id="time_flushing"
+              name="time_flushing"
+              value={currentTime}
+              onChange={handleTimeChange}
+              className="w-full sm:w-auto sm:min-w-31.25 h-10 px-2.5 bg-white text-slate-800 border border-white/30 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-white/40"
+            />
+          )}
+        </div>
       </div>
 
       <div className="w-full rounded-lg border border-slate-200 shadow-sm overflow-x-auto">
@@ -273,7 +302,6 @@ export default function FlushingSystemTable({
                     {row.label}
                   </td>
 
-                  {/* Anzeige LW */}
                   <td className="p-1 sm:p-1.5 border-r border-slate-200 text-center text-slate-700">
                     {readOnly ? (
                       <span
@@ -345,7 +373,6 @@ export default function FlushingSystemTable({
                     )}
                   </td>
 
-                  {/* Probe LW (mit Toleranz-Status im ReadOnly-Modus) */}
                   {readOnly ? (
                     <td className="p-1 sm:p-1.5 border-r border-slate-200 text-center text-slate-700">
                       <span
@@ -374,7 +401,6 @@ export default function FlushingSystemTable({
                     />
                   )}
 
-                  {/* Anzeige pH */}
                   <td className="p-1 sm:p-1.5 border-r border-slate-200 text-center text-slate-700">
                     {readOnly ? (
                       <span
@@ -446,7 +472,6 @@ export default function FlushingSystemTable({
                     )}
                   </td>
 
-                  {/* Probe pH (mit Toleranz-Status im ReadOnly-Modus) */}
                   {readOnly ? (
                     <td className="p-1 sm:p-1.5 text-center text-slate-700">
                       <span

@@ -22,42 +22,68 @@ export default function WaterMetrics({
   onChange,
 }: WaterMetricsProps) {
   const currentTime = time !== undefined ? time : "";
-  const currentData: WaterMetricsData = data || {
+
+  const currentData: WaterMetricsData = data ?? {
     time: "",
     veWater: "",
     koValue: "",
   };
 
   return (
-    <section className="w-full mb-6 bg-white text-slate-800 rounded-xl shadow-md border border-slate-200 p-6">
-      <div className="w-full flex items-center justify-between gap-2 bg-gray-400 text-white p-3 sm:p-4 rounded-xl shadow-sm">
-        <h3 className="text-sm sm:text-lg font-semibold tracking-wide text-white truncate">
-          Wasserwerte Hüttenflur
-        </h3>
+    <section className="w-full mb-6 overflow-hidden bg-white text-slate-800 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="relative bg-linear-to-r from-[#2563a6] to-[#3b82c4] px-4 py-4 sm:px-5">
+        <div className="flex flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-white/15 border border-white/20">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-white"
+                aria-hidden="true"
+              >
+                <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" />
+                <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+              </svg>
+            </div>
 
-        {readOnly ? (
-          <div className="shrink-0 px-3 py-1 bg-white/10 border border-white/20 rounded-md text-white text-xs sm:text-base font-medium">
-            {currentTime ? `${currentTime} Uhr` : "-"}
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
+                Wasserwerte Hüttenflur
+              </h3>
+            </div>
           </div>
-        ) : (
-          <input
-            type="time"
-            id="time_wasser"
-            name="time_wasser"
-            value={currentTime}
-            onChange={(e) => onTimeChange?.(e.target.value)}
-            className="shrink-0 px-2 sm:px-3 py-1 sm:py-1.5 bg-slate-50 border border-slate-300 rounded-md text-slate-900 text-xs sm:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors cursor-pointer"
-          />
-        )}
+
+          {readOnly ? (
+            <div className="shrink-0 px-3 py-2 rounded-lg bg-white/15 border border-white/20 text-xs font-semibold text-white">
+              {currentTime ? `${currentTime} Uhr` : "-"}
+            </div>
+          ) : (
+            <input
+              type="time"
+              id="time_wasser"
+              name="time_wasser"
+              value={currentTime}
+              onChange={(e) => onTimeChange?.(e.target.value)}
+              className="shrink-0 w-auto min-w-0 h-10 px-2.5 bg-white text-slate-800 border border-white/30 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-white/40"
+            />
+          )}
+        </div>
       </div>
 
-      <div className="space-y-4 mt-1.5">
+      <div className="p-4 sm:p-5">
         <div className="flex flex-col">
           <label
             htmlFor="ve_h2o"
             className="text-sm font-medium text-sky-800 mb-2"
           >
-            VE-Wasser / KO-Wert
+            VE-Wasser / Kondensat
           </label>
 
           {readOnly ? (
