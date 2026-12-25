@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import AcidAnalysis from "../components/acidAnalysis/AcidAnalysis";
 import WaterMetrics from "../components/waterMetrics/WaterMetrics";
 import DmWaterSystem from "../components/dmWaterSystem/DmWaterSystem";
@@ -7,8 +7,8 @@ import FinalWastewaterInspection from "../components/finalControlSystem/FinalWas
 import type { AcidAnalysisData } from "../components/acidAnalysis/AcidAnalysis.types";
 import type { DmWaterStreetOption } from "../components/dmWaterSystem/DmWaterSystem.types";
 import type { FlushingSystemFormData } from "../components/flushingSystemTable/FlushingSystemTable.types";
+import BackNavigation from "../components/backNavigation/BackNavigation";
 
-// --- TypeScript Interfaces ---
 export interface ProtocolEntry {
   id: string | number;
   date: string;
@@ -44,12 +44,7 @@ export interface ProtocolEntry {
   };
 }
 
-interface SavedProtocolsProps {
-  onBack?: () => void;
-}
-
-// --- Hauptkomponente ---
-export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
+export const SavedProtocols = () => {
   const [logs, setLogs] = useState<ProtocolEntry[]>(() => {
     const storedLogs = window.localStorage.getItem("chemData");
     if (storedLogs) {
@@ -62,7 +57,6 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
     return [];
   });
 
-  // Synchronisation bei localStorage-Änderungen über andere Tabs/Komponenten hinweg
   useEffect(() => {
     const handleStorageChange = () => {
       const storedLogs = window.localStorage.getItem("chemData");
@@ -92,26 +86,8 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
 
   return (
     <div className="max-w-162.5 bg-[#f4f6f9] font-sans min-h-screen p-5  mx-auto">
-      {/* Navigation */}
-      <nav className="mb-5 text-center">
-        {onBack ? (
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 font-bold text-[#2c3e50] bg-[#e2e8f0] hover:bg-slate-300 px-4 py-2 rounded transition-colors cursor-pointer"
-          >
-            ⬅ Zurück zum Hauptformular
-          </button>
-        ) : (
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 no-underline font-bold text-[#2c3e50] bg-[#e2e8f0] hover:bg-slate-300 px-4 py-2 rounded transition-colors"
-          >
-            ⬅ Zurück zum Hauptformular
-          </a>
-        )}
-      </nav>
+      <BackNavigation />
 
-      {/* Überschrift */}
       <h2 className="flex items-center justify-center mb-5 text-2xl font-bold text-[#2c3e50]">
         Gespeicherte Protokolle
         <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-blue-700 ml-2">
@@ -119,7 +95,6 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
         </span>
       </h2>
 
-      {/* Archiv-Container */}
       <div id="archiv-container" className="space-y-6">
         {logs.length === 0 ? (
           <p className="text-center p-5 bg-white rounded shadow text-slate-500 italic">
@@ -127,7 +102,6 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
           </p>
         ) : (
           logs.map((item) => {
-            // Daten für AcidAnalysis aufbereiten
             let beizData: AcidAnalysisData = {
               bath1: { disp_hcl: "", disp_fe: "", meas_hcl: "", meas_fe: "" },
               bath3: { disp_hcl: "", disp_fe: "", meas_hcl: "", meas_fe: "" },
@@ -159,7 +133,6 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
                 key={item.id}
                 className="bg-white border border-[#ccc] p-4 mx-auto mb-5 rounded-md shadow-[0_2px_4px_rgba(0,0,0,0.08)] w-full box-border"
               >
-                {/* Header mit Datum und Löschen-Button */}
                 <div className="flex justify-between items-center border-b-2 border-[#2c3e50] pb-1.5 mb-3">
                   <span className="font-bold text-[1.1em] text-[#2c3e50]">
                     📅 PROTOKOLL VOM: {item.date || "-"}
@@ -173,21 +146,18 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 text-[0.9em] leading-normal w-full">
-                  {/* 1. Säureanalyse (Read-Only) */}
                   <AcidAnalysis
                     readOnly={true}
                     time={beizTime}
                     data={beizData}
                   />
 
-                  {/* 2. Spülen-Tabelle (Wiederverwendbare Komponente im Read-Only Modus) */}
                   <FlushingSystemTable
                     readOnly={true}
                     initialTime={item.zeiten?.spuele || ""}
                     initialData={item.spuelen as FlushingSystemFormData}
                   />
 
-                  {/* 3. VE-Anlage (Read-Only) */}
                   <DmWaterSystem
                     readOnly={true}
                     data={{
@@ -199,7 +169,6 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
                     }}
                   />
 
-                  {/* 4. Wasserwerte Hüttenflur (Read-Only) */}
                   <WaterMetrics
                     readOnly={true}
                     time={item.zeiten?.wasser}
@@ -210,7 +179,6 @@ export const SavedProtocols: React.FC<SavedProtocolsProps> = ({ onBack }) => {
                     }}
                   />
 
-                  {/* 5. Endkontrolle (Read-Only) */}
                   <FinalWastewaterInspection
                     readOnly={true}
                     data={{

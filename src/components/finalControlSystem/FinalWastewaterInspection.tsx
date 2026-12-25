@@ -28,7 +28,6 @@ export default function FinalWastewaterInspection({
 
   return (
     <section className="w-full mb-6 overflow-hidden bg-white text-slate-800 rounded-2xl border border-slate-200 shadow-sm">
-      {/* Header */}
       <div className="relative bg-linear-to-r from-[#c45a16] to-[#e88736] px-4 py-4 sm:px-5">
         <div className="flex flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -55,9 +54,7 @@ export default function FinalWastewaterInspection({
               <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
                 Endkontrolle &amp; Zähler
               </h3>
-              <p className="text-[11px] text-white/80 mt-0.5">
-                Abwasser · Abschlussmessung
-              </p>
+              <p className="text-[11px] text-white/80 mt-0.5">Abwasser</p>
             </div>
           </div>
 
@@ -80,9 +77,7 @@ export default function FinalWastewaterInspection({
         </div>
       </div>
 
-      {/* Container Layout */}
       <div className="flex flex-col md:flex-row gap-0 rounded-lg border border-slate-200 overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200">
-        {/* Spalte 1: Anzeige-Werte */}
         <div className="flex-1 flex flex-col gap-3 bg-slate-50/50 p-3.5">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Anzeige-Werte
@@ -155,7 +150,6 @@ export default function FinalWastewaterInspection({
           )}
         </div>
 
-        {/* Spalte 2: Messung */}
         <div className="flex-1 flex flex-col gap-3 bg-slate-50/50 p-3.5">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Messung
@@ -228,7 +222,6 @@ export default function FinalWastewaterInspection({
           )}
         </div>
 
-        {/* Spalte 3: Zähler */}
         <div className="flex-1 flex flex-col gap-3 bg-slate-50/50 p-3.5">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Zähler

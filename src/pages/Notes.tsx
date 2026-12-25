@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import BackNavigation from "../components/backNavigation/BackNavigation";
 
 interface Note {
   text: string;
@@ -85,12 +85,7 @@ export default function Notes() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center py-10 px-4">
       <div className="w-full max-w-xl">
-        <Link
-          to="/"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
-        >
-          <span aria-hidden="true">←</span> Zurück
-        </Link>
+        <BackNavigation />
 
         <form
           onSubmit={handleSubmit}

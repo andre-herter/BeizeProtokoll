@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import BackNavigation from "../components/backNavigation/BackNavigation";
 
 const STORAGE_KEY = "lkw_eintraege";
 
@@ -106,12 +106,7 @@ export default function Delivery() {
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-2xl">
-        <Link
-          to="/"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
-        >
-          <span aria-hidden="true">←</span> Zurück
-        </Link>
+        <BackNavigation />
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <h2 className="mb-6 text-center text-2xl font-bold tracking-tight text-slate-900">

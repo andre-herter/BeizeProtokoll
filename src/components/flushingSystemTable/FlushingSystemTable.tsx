@@ -242,7 +242,7 @@ export default function FlushingSystemTable({
               name="time_flushing"
               value={currentTime}
               onChange={handleTimeChange}
-              className="w-full sm:w-auto sm:min-w-31.25 h-10 px-2.5 bg-white text-slate-800 border border-white/30 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-white/40"
+              className="flex ml-auto w-28 sm:w-auto sm:min-w-31.25 h-10 px-2.5 bg-white text-slate-800 border border-white/30 rounded-lg text-xs font-medium outline-none focus:ring-2 focus:ring-white/40"
             />
           )}
         </div>
