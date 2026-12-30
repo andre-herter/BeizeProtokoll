@@ -8,6 +8,7 @@ import type { AcidAnalysisData } from "../components/acidAnalysis/AcidAnalysis.t
 import type { DmWaterStreetOption } from "../components/dmWaterSystem/DmWaterSystem.types";
 import type { FlushingSystemFormData } from "../components/flushingSystemTable/FlushingSystemTable.types";
 import BackNavigation from "../components/backNavigation/BackNavigation";
+import HoldToDeleteButton from "../components/buttons/HoldToDeleteButton";
 
 export interface ProtocolEntry {
   id: string | number;
@@ -73,27 +74,41 @@ export const SavedProtocols = () => {
     return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
-  const deleteEntry = (id: string | number) => {
-    if (!window.confirm("Möchtest du dieses Protokoll wirklich löschen?"))
-      return;
-
+  const deleteEntry = (id: string | number): void => {
     const updatedLogs = logs.filter(
       (item) => item.id.toString() !== id.toString(),
     );
+
     setLogs(updatedLogs);
     window.localStorage.setItem("chemData", JSON.stringify(updatedLogs));
+  };
+
+  const deleteAllEntries = () => {
+    if (logs.length === 0) return;
+
+    setLogs([]);
+    window.localStorage.setItem("chemData", JSON.stringify([]));
   };
 
   return (
     <div className="max-w-162.5 bg-[#f4f6f9] font-sans min-h-screen p-5  mx-auto">
       <BackNavigation />
-
       <h2 className="flex items-center justify-center mb-5 text-2xl font-bold text-[#2c3e50]">
         Gespeicherte Protokolle
         <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-blue-700 ml-2">
           {logs.length}
         </span>
       </h2>
+
+      <div className="mb-5 flex justify-center">
+        {logs.length > 0 && (
+          <HoldToDeleteButton
+            onDelete={deleteAllEntries}
+            holdDuration={1500}
+            text="Alle löschen"
+          />
+        )}
+      </div>
 
       <div id="archiv-container" className="space-y-6">
         {logs.length === 0 ? (
@@ -137,12 +152,11 @@ export const SavedProtocols = () => {
                   <span className="font-bold text-[1.1em] text-[#2c3e50]">
                     📅 PROTOKOLL VOM: {item.date || "-"}
                   </span>
-                  <button
-                    onClick={() => deleteEntry(item.id)}
-                    className="bg-[#e74c3c] hover:bg-red-600 text-white border-none py-1.5 px-3 rounded cursor-pointer font-bold text-[0.85em] transition-colors"
-                  >
-                    🗑️ Löschen
-                  </button>
+
+                  <HoldToDeleteButton
+                    onDelete={() => deleteEntry(item.id)}
+                    holdDuration={1000}
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 text-[0.9em] leading-normal w-full">

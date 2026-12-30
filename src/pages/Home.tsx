@@ -537,7 +537,11 @@ function Home() {
         onInputChange={handleFlushingInputChange}
       />
       <ArchivButton label="Zum Archiv hinzufügen" onClick={handleAddEntry} />
-      <ResetButton storageKeys={[...ALL_STORAGE_KEYS, "currentEntryId"]} />
+      <ResetButton
+        storageKeys={[...ALL_STORAGE_KEYS, "currentEntryId"]}
+        label="Daten zurücksetzen"
+        holdDuration={2000}
+      />
     </div>
   );
 }

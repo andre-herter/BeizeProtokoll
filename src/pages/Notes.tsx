@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import BackNavigation from "../components/backNavigation/BackNavigation";
+import HoldToDeleteButton from "../components/buttons/HoldToDeleteButton";
 
 interface Note {
   text: string;
@@ -74,12 +75,10 @@ export default function Notes() {
     setInputText("");
   };
 
-  const handleDelete = (originalIndex: number) => {
-    if (window.confirm("Sind Sie sicher?")) {
-      setNotes((prevNotes) =>
-        prevNotes.filter((_, index) => index !== originalIndex),
-      );
-    }
+  const handleDelete = (originalIndex: number): void => {
+    setNotes((prevNotes) =>
+      prevNotes.filter((_, index) => index !== originalIndex),
+    );
   };
 
   return (
@@ -160,28 +159,10 @@ export default function Notes() {
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(originalIndex)}
-                      title="Notiz löschen"
-                      className="shrink-0 rounded-lg bg-red-50 p-2 text-red-600 transition hover:bg-red-100 focus:outline-none focus:ring-4 focus:ring-red-100"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        className="h-5 w-5"
-                        aria-hidden="true"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M3 6h18m-2 0-1 14H6L5 6m4 0V4h6v2m-5 4v6m4-6v6"
-                        />
-                      </svg>
-                    </button>
+                    <HoldToDeleteButton
+                      onDelete={() => handleDelete(originalIndex)}
+                      holdDuration={1000}
+                    />
                   </li>
                 ))}
             </ol>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import BackNavigation from "../components/backNavigation/BackNavigation";
+import HoldToDeleteButton from "../components/buttons/HoldToDeleteButton";
 
 const STORAGE_KEY = "lkw_eintraege";
 
@@ -94,13 +95,7 @@ export default function Delivery() {
   }
 
   function deleteEntry(id: string): void {
-    if (
-      window.confirm(
-        "Sind Sie sicher, dass Sie diesen Eintrag löschen möchten?",
-      )
-    ) {
-      setEntries((previous) => previous.filter((entry) => entry.id !== id));
-    }
+    setEntries((previous) => previous.filter((entry) => entry.id !== id));
   }
 
   return (
@@ -237,29 +232,10 @@ export default function Delivery() {
                     <span className="font-semibold">{entry.gewicht} kg</span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => deleteEntry(entry.id)}
-                    aria-label={`Eintrag ${entry.auswahl} löschen`}
-                    title="Eintrag löschen"
-                    className="shrink-0 rounded-lg bg-red-50 p-2 text-red-600 transition hover:bg-red-100 focus:outline-none focus:ring-4 focus:ring-red-100"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      className="h-5 w-5"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M3 6h18m-2 0-1 14H6L5 6m4 0V4h6v2m-5 4v6m4-6v6"
-                      />
-                    </svg>
-                  </button>
+                  <HoldToDeleteButton
+                    onDelete={() => deleteEntry(entry.id)}
+                    holdDuration={1000}
+                  />
                 </div>
               </li>
             ))}
